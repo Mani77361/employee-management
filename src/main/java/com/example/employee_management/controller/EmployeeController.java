@@ -12,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import com.example.employee_management.dto.EmployeeDTO;
 import com.example.employee_management.entity.Employee;
 import com.example.employee_management.service.EmployeeService;
 
@@ -28,9 +29,9 @@ public class EmployeeController {
 		
 	}
 	@PostMapping
-	public Employee addEmployee(@Valid @RequestBody Employee employee) {
+	public Employee addEmployee(@Valid @RequestBody EmployeeDTO employeeDTO) {
 		
-		return employeeService.addEmployee(employee);
+		return employeeService.addEmployee(employeeDTO);
 	}
 	
 	@GetMapping
