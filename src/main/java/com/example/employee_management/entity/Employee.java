@@ -15,8 +15,6 @@ import lombok.NoArgsConstructor;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-
-
 public class Employee {
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
