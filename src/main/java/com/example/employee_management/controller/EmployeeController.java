@@ -2,6 +2,8 @@ package com.example.employee_management.controller;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,6 +19,8 @@ import com.example.employee_management.entity.Employee;
 import com.example.employee_management.service.EmployeeService;
 
 import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.RequestParam;
+
 
 @RestController
 @RequestMapping("api/employees")
@@ -61,5 +65,11 @@ public class EmployeeController {
 		List<Employee> employees=employeeService.getEmployeeFindByDepartment(name);
 		return ResponseEntity.ok(employees);
 	}
+	
+	@GetMapping("/page")
+	public Page<Employee> getEmployeeByPagination(Pageable pageable){
+		return employeeService.getEmployees(pageable);
+		
+	} 
 
 }

@@ -1,7 +1,10 @@
 package com.example.employee_management.service;
 
+
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
 import com.example.employee_management.dto.EmployeeDTO;
@@ -54,11 +57,14 @@ public class EmployeeService {
         employee.setEmail(employeeDetails.getEmail());
         employee.setDepartment(employeeDetails.getDepartment());
         employee.setSalary(employeeDetails.getSalary());
-
         return employeeRepository.save(employee);
     }
 
     public List<Employee> getEmployeeFindByDepartment(String department) {
         return employeeRepository.findByDepartment(department);
+    }
+    
+    public Page<Employee> getEmployees(Pageable pageable){
+    		return employeeRepository.findAll(pageable);
     }
 }
